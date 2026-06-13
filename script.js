@@ -226,15 +226,25 @@ function initNavigationHighlight() {
 
 // ========== EMAIL BUTTON HANDLER ==========
 function initEmailButton() {
-    const emailButton = document.querySelector('[data-whatsapp="false"]');
-    if (!emailButton) return;
-
-    const emailButtons = Array.from(document.querySelectorAll('.btn')).filter(
-        (btn) => btn.textContent.includes('Envoyer un e-mail')
-    );
+    const emailButtons = document.querySelectorAll('[data-email="true"]');
+    if (!emailButtons.length) return;
 
     emailButtons.forEach((btn) => {
-        btn.href = 'mailto:contact@kala-corporation.tg?subject=Demande%20de%20services%20KALA&body=Bonjour%20KALA%20Corporation%2C%20je%20suis%20intéressé%20par%20vos%20services.';
+        btn.href = 'mailto:contact@kala-corporation.tg?subject=Demande%20de%20services%20KALA&body=Bonjour%20KALA%20Corporation%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20vos%20services.';
+    });
+}
+
+function initServiceCardLinks() {
+    document.querySelectorAll('.service-card__link').forEach((link, index) => {
+        const contexts = ['support', 'development', 'transformation', 'data', 'security', 'infrastructure'];
+        const context = contexts[index] || 'support';
+
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const message = updateWhatsappMessage(context);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        });
     });
 }
 
@@ -317,6 +327,7 @@ ready(() => {
     initHeroAnimations();
     initNavigationHighlight();
     initEmailButton();
+    initServiceCardLinks();
     initLazyLoading();
     initKeyboardNavigation();
     handleErrors();
@@ -344,24 +355,13 @@ function updateWhatsappMessage(context) {
         support: 'Je suis intéressé(e) par votre service de support informatique.',
         development: 'Je souhaite discuter d\'un projet de développement web.',
         security: 'Je cherche une solution de cybersécurité.',
-        transformation: 'Je veux transformer numériquement mon entreprise.'
+        transformation: 'Je veux transformer numériquement mon entreprise.',
+        data: 'Je souhaite en savoir plus sur la gestion et le traitement des données.',
+        infrastructure: 'Je cherche un partenaire pour gérer mon réseau et mon infrastructure.'
     };
 
     return messages[context] || WHATSAPP_MESSAGE;
 }
-
-// Allow service cards to have context-aware WhatsApp buttons
-document.querySelectorAll('.service-card__link').forEach((link, index) => {
-    const contexts = ['support', 'development', 'transformation', 'data', 'security', 'infrastructure'];
-    const context = contexts[index] || 'support';
-
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const message = updateWhatsappMessage(context);
-        const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-        window.open(whatsappUrl, '_blank');
-    });
-});
 
 // ========== FORM VALIDATION (IF NEEDED) ==========
 function validateEmail(email) {
