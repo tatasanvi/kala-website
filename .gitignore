@@ -1,0 +1,62 @@
+# Git Ignore - KALA Corporation
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Node (si vous utilisez des outils npm)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build artifacts
+dist/
+build/
+.cache/
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Logs
+*.log
+logs/
+
+# Testing
+.nyc_output/
+coverage/
+
+# Package management
+package-lock.json
+yarn.lock
+
+# Local development
+.vscode/settings.json
+.vscode/launch.json
+
+# Compiled files
+*.pyc
+__pycache__/
+*.egg-info/
+
+# Dependencies
+/vendor/
+/composer.lock
+
+# Configuration sensibles
+/config/secrets.php
+/config/database.php

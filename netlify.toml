@@ -1,0 +1,69 @@
+# Netlify Configuration - KALA Corporation
+
+[build]
+  command = "echo 'No build required - static site'"
+  publish = "."
+  
+[build.environment]
+  NODE_VERSION = "18"
+
+# Redirects
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap.xml"
+  status = 200
+
+# Redirects pour les URLs réécrites
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers de sécurité
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# Cache pour les assets statiques
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache pour les fonts
+[[headers]]
+  for = "/*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache pour CSS et JS
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+# HTML pas de cache (toujours frais)
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Brotli compression
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Encoding = "br"
+
+# Environment variables (à configurer dans Netlify UI)
+# WHATSAPP_NUMBER = ""
+# GOOGLE_ANALYTICS_ID = ""
