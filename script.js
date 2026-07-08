@@ -3,7 +3,7 @@
    ========================================= */
 
 // WhatsApp Business Number (Placez votre numéro ici)
-const WHATSAPP_NUMBER = '22892XXX00'; // À remplacer par le vrai numéro
+const WHATSAPP_NUMBER = '22893234515'; // À remplacer par le vrai numéro
 const WHATSAPP_MESSAGE = 'Bonjour KALA Corporation, je suis intéressé(e) par vos services.';
 
 // ========== UTILITY FUNCTIONS ==========
